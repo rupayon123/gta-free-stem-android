@@ -191,6 +191,7 @@ fun GTAFreeStemApp(
     var selectedMapPinId by rememberSaveable { mutableStateOf<String?>(null) }
     val selectedDestination = PrimaryDestination.valueOf(selectedDestinationName)
     val highSchoolFocus = HighSchoolFocus.valueOf(highSchoolFocusName)
+    val reportIssueUrl = stringResource(R.string.report_issue_url)
     val privacyPolicyUrl = stringResource(R.string.privacy_policy_url)
     val termsUrl = stringResource(R.string.terms_url)
     val deletionCoordinator = remember(viewModel, preferenceActions) {
@@ -206,7 +207,7 @@ fun GTAFreeStemApp(
         )
     }
 
-    fun openPolicy(url: String, label: String) {
+    fun openExternalLink(url: String, label: String) {
         if (!openHttps(context, url)) {
             Toast.makeText(context, preferences.externalLinkUnavailableText(label), Toast.LENGTH_LONG).show()
         }
@@ -420,14 +421,20 @@ fun GTAFreeStemApp(
                     onOpenSupport = {
                         openPrimaryDestination(PrimaryDestination.SUPPORT)
                     },
+                    onReportIssue = {
+                        openExternalLink(
+                            reportIssueUrl,
+                            preferences.shellText("reportIssue", "Report an issue"),
+                        )
+                    },
                     onOpenPrivacyPolicy = {
-                        openPolicy(
+                        openExternalLink(
                             privacyPolicyUrl,
                             preferences.shellText("privacyPolicy", "Privacy policy"),
                         )
                     },
                     onOpenTerms = {
-                        openPolicy(
+                        openExternalLink(
                             termsUrl,
                             preferences.shellText("termsTitle", "Terms of use"),
                         )
@@ -2039,6 +2046,11 @@ private fun DetailSection(title: String, body: String) {
 private fun SupportScreen(text: (String, String) -> String) {
     val context = LocalContext.current
     val supportActions = listOf(
+        SupportAction(
+            label = text("reportIssue", "Report an issue"),
+            summary = "Send a ticket about the Android app or suggest an improvement.",
+            url = stringResource(R.string.report_issue_url),
+        ),
         SupportAction(
             label = text("sendFeedback", "Get help and share feedback"),
             summary = "Report issues, suggest features, and help us improve reliability and accuracy.",

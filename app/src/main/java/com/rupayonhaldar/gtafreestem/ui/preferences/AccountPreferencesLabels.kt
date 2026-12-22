@@ -80,6 +80,7 @@ internal class AccountPreferencesLabels(
 
     val helpAndLegalTitle = text("helpAndLegal", "Help and legal")
     val support = text("support", "Support")
+    val reportIssue = text("reportIssue", "Report an issue")
     val privacyPolicy = text("privacyPolicy", "Privacy policy")
     val terms = text("termsTitle", "Terms of Service and Privacy Notice")
     val legalExplanation = text(
