@@ -25,9 +25,11 @@ asserted here.
 - No account creation or sign-in.
 - No advertising, behavioral tracking, analytics, attribution, crash upload, or
   push notification service.
-- No developer-operated collection of names, email addresses, precise or
-  approximate location, contacts, photos, messages, payment data, or device
-  identifiers.
+- Browsing and saving listings do not send profile names, email addresses,
+  contacts, photos or messages to the developer.
+- The optional support link opens a separate web form. Only the project and
+  platform are preselected. Review the form, its private ticket storage and
+  its outbound email provider separately before completing store declarations.
 - An optional display name, searches and filters, saved opportunity snapshots,
   language/theme choices, alert preference/history, and known matching
   opportunity IDs are processed only in local app storage on the device.
@@ -67,7 +69,7 @@ These are review prompts, not answers to submit automatically.
 
 | Play question | Candidate response | Required evidence before submission |
 | --- | --- | --- |
-| Does the app collect or share required user-data types? | Unresolved form classification; do not copy the old blanket No. | Review off-device feed/map SDK request metadata, infrastructure roles, inferred IP location, retention, dependency inventory, and actual form definitions. No publisher account database does not establish no SDK collection. |
+| Does the app collect or share required user-data types? | Review required before submission. | Review off-device feed and map request metadata, infrastructure roles, IP-derived location, retention, dependencies and the external ticket form described below against the current form definitions. |
 | Does the app collect or share location? | Raw Nearby fix is local and ephemeral; overall form answer remains under review. | Separate the raw fix from IP-derived location and requested map areas; inspect actual provider use, runtime behavior, signed permissions, and Google definitions. Do not assume remote processing is ephemeral because the local fix is. |
 | Is all transmitted user data encrypted in transit? | Candidate: Yes for app-managed traffic. | Confirm all app endpoints are HTTPS, no cleartext exception is merged, and redirects remain HTTPS. |
 | Can users request deletion? | Candidate: no developer account/server data exists to delete. Local data can be removed through app controls, app storage settings, or uninstall. | Test the actual deletion path and confirm disabled backup/device transfer does not restore app data. |
@@ -91,7 +93,7 @@ GTA FREE STEM helps people discover free science, technology, engineering, and m
 
 #### Information handled by the app
 
-GTA FREE STEM does not ask you to provide an email address, password, payment
+Browsing GTA FREE STEM does not require an email address, password, payment
 information, contacts, photos, or precise location. You may optionally enter a
 display name for an on-device profile. That name is not sent to the developer
 or used to create an online account. The app does not include advertising or
@@ -156,15 +158,28 @@ does not use the feed request to create advertising or analytics profiles.
 
 Opportunity details may link to websites operated by schools, libraries, community organizations, or other third parties. When you open an external link, that site's privacy practices and terms apply. GTA FREE STEM does not control those sites. Review a provider's details and policies before registering or sharing personal information.
 
+#### Optional support tickets
+
+**Report an issue** opens a private support form in your browser. The app
+identifies GTA FREE STEM and Android. It does not attach your profile, location,
+searches or saved activities. Submitting the form requires an email address,
+summary and details. You can add your name and up to three screenshots. Keep
+sensitive information and children's personal details out of your report.
+
+Mission Control stores the ticket and attachments separately from the app.
+The publisher can send one-way updates about this ticket via AgentMail.
+Replies are blocked and submitting a ticket does not subscribe you to alerts.
+
 #### Data retention and deletion
 
-Because GTA FREE STEM does not provide an account or developer-operated cloud
-storage, the developer does not retain an account record to delete. You can
+GTA FREE STEM has no online profile account. You can
 clear the optional profile, saved opportunities, search/filter history, and
 local alert history from Profile, remove local app data through Android's
 app-storage settings, or uninstall the app. Turning alerts off cancels their
 scheduled work. The current app configuration excludes app data from Android
-backup and device-to-device transfer.
+backup and device-to-device transfer. Clearing the app does not delete
+separately submitted support tickets. For a ticket privacy request, use
+the private support form and include your ticket number.
 
 #### Children's privacy
 
@@ -179,9 +194,8 @@ This policy may be updated if the app's features, service providers, or legal ob
 #### Contact
 
 For privacy or support questions, use <https://gta-free-stem.pages.dev/support/>.
-If a direct email is displayed, use it for private requests. Otherwise request a
-private contact channel without posting private details in the public issue
-tracker. No monitored email address is invented or asserted here.
+Select **Submit a ticket** for a private request. Keep private details out
+of the public issue tracker.
 
 ## Final-review inventory
 

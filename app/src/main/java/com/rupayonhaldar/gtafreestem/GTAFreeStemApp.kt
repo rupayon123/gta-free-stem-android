@@ -2048,7 +2048,10 @@ private fun SupportScreen(text: (String, String) -> String) {
     val supportActions = listOf(
         SupportAction(
             label = text("reportIssue", "Report an issue"),
-            summary = "Send a ticket about the Android app or suggest an improvement.",
+            summary = text(
+                "privacyBody",
+                "The web form requires an email for one-way ticket updates. Your name and screenshots are optional.",
+            ),
             url = stringResource(R.string.report_issue_url),
         ),
         SupportAction(
@@ -2135,7 +2138,7 @@ private fun SupportScreen(text: (String, String) -> String) {
             }
             item {
                 Text(
-                    "Tip: if something feels off, report it quickly and include your city, device version, and what you were doing.",
+                    "Describe what happened. Leave sensitive details out of your message and screenshots.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 4.dp),
