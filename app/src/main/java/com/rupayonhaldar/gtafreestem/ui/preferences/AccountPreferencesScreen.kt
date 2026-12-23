@@ -86,6 +86,7 @@ fun AccountPreferencesScreen(
     onOpenSavedLibrary: () -> Unit,
     onDeleteAllLocalData: () -> LocalAccountDataDeletionResult,
     onOpenSupport: () -> Unit,
+    onReportIssue: () -> Unit,
     onOpenPrivacyPolicy: () -> Unit,
     onOpenTerms: () -> Unit,
     modifier: Modifier = Modifier,
@@ -300,6 +301,12 @@ fun AccountPreferencesScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                         LegalAction(labels.support, onOpenSupport)
+                        Text(
+                            text = labels.reportPrivacy,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        LegalAction(labels.reportIssue, onReportIssue)
                         LegalAction(labels.privacyPolicy, onOpenPrivacyPolicy)
                         LegalAction(labels.terms, onOpenTerms)
                     }

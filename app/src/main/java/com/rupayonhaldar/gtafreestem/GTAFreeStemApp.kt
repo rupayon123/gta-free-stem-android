@@ -191,6 +191,7 @@ fun GTAFreeStemApp(
     var selectedMapPinId by rememberSaveable { mutableStateOf<String?>(null) }
     val selectedDestination = PrimaryDestination.valueOf(selectedDestinationName)
     val highSchoolFocus = HighSchoolFocus.valueOf(highSchoolFocusName)
+    val reportIssueUrl = stringResource(R.string.report_issue_url)
     val privacyPolicyUrl = stringResource(R.string.privacy_policy_url)
     val termsUrl = stringResource(R.string.terms_url)
     val deletionCoordinator = remember(viewModel, preferenceActions) {
@@ -206,7 +207,7 @@ fun GTAFreeStemApp(
         )
     }
 
-    fun openPolicy(url: String, label: String) {
+    fun openExternalLink(url: String, label: String) {
         if (!openHttps(context, url)) {
             Toast.makeText(context, preferences.externalLinkUnavailableText(label), Toast.LENGTH_LONG).show()
         }
@@ -420,14 +421,20 @@ fun GTAFreeStemApp(
                     onOpenSupport = {
                         openPrimaryDestination(PrimaryDestination.SUPPORT)
                     },
+                    onReportIssue = {
+                        openExternalLink(
+                            reportIssueUrl,
+                            preferences.shellText("reportIssue", "Report an issue"),
+                        )
+                    },
                     onOpenPrivacyPolicy = {
-                        openPolicy(
+                        openExternalLink(
                             privacyPolicyUrl,
                             preferences.shellText("privacyPolicy", "Privacy policy"),
                         )
                     },
                     onOpenTerms = {
-                        openPolicy(
+                        openExternalLink(
                             termsUrl,
                             preferences.shellText("termsTitle", "Terms of use"),
                         )
@@ -2040,6 +2047,14 @@ private fun SupportScreen(text: (String, String) -> String) {
     val context = LocalContext.current
     val supportActions = listOf(
         SupportAction(
+            label = text("reportIssue", "Report an issue"),
+            summary = text(
+                "privacyBody",
+                "The web form requires an email for one-way ticket updates. Your name and screenshots are optional.",
+            ),
+            url = stringResource(R.string.report_issue_url),
+        ),
+        SupportAction(
             label = text("sendFeedback", "Get help and share feedback"),
             summary = "Report issues, suggest features, and help us improve reliability and accuracy.",
             url = stringResource(R.string.support_url),
@@ -2123,7 +2138,7 @@ private fun SupportScreen(text: (String, String) -> String) {
             }
             item {
                 Text(
-                    "Tip: if something feels off, report it quickly and include your city, device version, and what you were doing.",
+                    "Describe what happened. Leave sensitive details out of your message and screenshots.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(bottom = 4.dp),

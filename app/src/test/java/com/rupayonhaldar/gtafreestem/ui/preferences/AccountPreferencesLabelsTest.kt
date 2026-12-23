@@ -20,6 +20,8 @@ class AccountPreferencesLabelsTest {
         assertEquals("Tema", labels.themeTitle)
         assertEquals("Oscuro", labels.darkTheme)
         assertEquals("Soporte", labels.support)
+        assertEquals("Informar de un problema", labels.reportIssue)
+        assertTrue(labels.reportPrivacy.contains("formulario web"))
         assertEquals(
             "Busca periódicamente nuevas oportunidades coincidentes y te avisa en este dispositivo.",
             labels.alertsExplanation,

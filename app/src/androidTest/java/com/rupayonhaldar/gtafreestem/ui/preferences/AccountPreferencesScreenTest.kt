@@ -34,6 +34,7 @@ class AccountPreferencesScreenTest {
     @Test
     fun localOnlyActionsAndWorkingAlertPreferenceAreVisibleAndCallable() {
         var savedLibraryOpened = false
+        var reportIssueOpened = false
         val state = state(
             displayName = "Ada",
             opportunityAlertsPreferred = true,
@@ -51,6 +52,7 @@ class AccountPreferencesScreenTest {
                     onOpenSavedLibrary = { savedLibraryOpened = true },
                     onDeleteAllLocalData = ::successfulDeletion,
                     onOpenSupport = {},
+                    onReportIssue = { reportIssueOpened = true },
                     onOpenPrivacyPolicy = {},
                     onOpenTerms = {},
                 )
@@ -68,6 +70,10 @@ class AccountPreferencesScreenTest {
             .performScrollTo()
             .performClick()
         composeRule.runOnIdle { assertEquals(true, savedLibraryOpened) }
+        composeRule.onNodeWithText("Report an issue")
+            .performScrollTo()
+            .performClick()
+        composeRule.runOnIdle { assertEquals(true, reportIssueOpened) }
     }
 
     @Test
@@ -88,6 +94,7 @@ class AccountPreferencesScreenTest {
                     onOpenSavedLibrary = {},
                     onDeleteAllLocalData = ::successfulDeletion,
                     onOpenSupport = {},
+                    onReportIssue = {},
                     onOpenPrivacyPolicy = {},
                     onOpenTerms = {},
                 )
@@ -118,6 +125,7 @@ class AccountPreferencesScreenTest {
                     onOpenSavedLibrary = {},
                     onDeleteAllLocalData = ::successfulDeletion,
                     onOpenSupport = {},
+                    onReportIssue = {},
                     onOpenPrivacyPolicy = {},
                     onOpenTerms = {},
                 )
@@ -160,6 +168,7 @@ class AccountPreferencesScreenTest {
                     onOpenSavedLibrary = {},
                     onDeleteAllLocalData = ::successfulDeletion,
                     onOpenSupport = {},
+                    onReportIssue = {},
                     onOpenPrivacyPolicy = {},
                     onOpenTerms = {},
                 )
