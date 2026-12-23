@@ -7,19 +7,15 @@ I'm building GTA FREE STEM to make free STEM programs easier to find across the 
 ## The Android experience
 
 <table>
-  <tr><th width="50%">Home with current feed</th><th width="50%">Search and filters</th></tr>
+  <tr><th width="33%">Home</th><th width="33%">Browse</th><th width="33%">Support</th></tr>
   <tr>
-    <td align="center"><a href="docs/showcase/android-home-api26-2026-10-25.png"><img src="docs/showcase/android-home-api26-2026-10-25.png" alt="Android emulator home showing Search, High School, and a public live feed status" width="300"></a></td>
-    <td align="center"><a href="docs/showcase/android-opportunities-api26-2026-10-25.png"><img src="docs/showcase/android-opportunities-api26-2026-10-25.png" alt="Android emulator opportunity search with Filters, List, Map, categories, and a source-backed result" width="300"></a></td>
-  </tr>
-  <tr><th>Activity detail</th><th>What to check</th></tr>
-  <tr>
-    <td align="center"><a href="docs/showcase/android-detail-api26-2026-10-25.png"><img src="docs/showcase/android-detail-api26-2026-10-25.png" alt="Android emulator detail view for a library activity" width="300"></a></td>
-    <td>Read the age, date, place, and provider details. Follow the original provider link to confirm availability and registration.</td>
+    <td align="center"><a href="docs/showcase/2026-12-23-android/home.png"><img src="docs/showcase/2026-12-23-android/home.png" alt="GTA FREE STEM home with search, city and age filters, and an illustrated logo" width="240"></a></td>
+    <td align="center"><a href="docs/showcase/2026-12-23-android/browse.png"><img src="docs/showcase/2026-12-23-android/browse.png" alt="GTA FREE STEM Browse with the search field, Filters, List, and Map" width="240"></a></td>
+    <td align="center"><a href="docs/showcase/2026-12-23-android/support.png"><img src="docs/showcase/2026-12-23-android/support.png" alt="Android Support section with the Report an issue link" width="240"></a></td>
   </tr>
 </table>
 
-These are unretouched **API 26 Android emulator** captures of an installed development APK from October 25, 2026. They use a public live feed and are neither Google Play screenshots nor physical-device signoff. Listing counts and dates change. [Capture provenance](docs/showcase/README.md).
+Captured on December 23, 2026 on an API 26 Android emulator running the development build of the public source. Home and Browse show the bundled offline catalogue checked October 27, 2026. [Capture provenance and earlier screenshots](docs/showcase/README.md).
 
 ## Find and save an activity
 
